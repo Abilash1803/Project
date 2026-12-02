@@ -8,7 +8,6 @@
 
   const NS = "http://www.w3.org/2000/svg";
   const tpl = document.getElementById("intro-tpl");
-  const langGate = document.getElementById("lang-gate");
   const storyShell = document.getElementById("story-shell");
   const s1Heading = document.getElementById("s1-heading");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -154,6 +153,25 @@
       intro.insertBefore(e, txt);
     });
 
+    const langBtns = intro.querySelectorAll("[data-lang-choice]");
+    const applyLangUi = (lang) => {
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang;
+      langBtns.forEach((b) => {
+        const active = b.getAttribute("data-lang-choice") === lang;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    };
+
+    applyLangUi(document.documentElement.dataset.lang === "ta" ? "ta" : "en");
+    langBtns.forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        applyLangUi(btn.getAttribute("data-lang-choice") === "ta" ? "ta" : "en");
+      });
+    });
+
     const spBtn = q("#gate-sp-btn");
     const openGate = () => {
       if (intro.classList.contains("is-opened")) return;
@@ -206,41 +224,6 @@
     }
   }
 
-  /** Wire the opening Tamil / English language chooser before the SP gate */
-  function setupLangGate() {
-    if (!langGate) return;
-    const buttons = langGate.querySelectorAll("[data-choose-lang]");
-    if (!buttons.length) return;
-
-    let chosen = false;
-    buttons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (chosen) return;
-        chosen = true;
-
-        const lang = btn.getAttribute("data-choose-lang") === "en" ? "en" : "ta";
-        document.documentElement.dataset.lang = lang;
-        document.documentElement.lang = lang;
-
-        buttons.forEach((b) => {
-          b.disabled = true;
-        });
-
-        // Unlock & fade in music on the user's very first tap
-        if (window.WeddingApp?.startMusicWithFade) {
-          window.WeddingApp.startMusicWithFade();
-        }
-
-        langGate.classList.add("is-leaving");
-        const delay = reducedMotion.matches ? 40 : 380;
-        setTimeout(() => {
-          langGate.remove();
-        }, delay);
-      });
-    });
-  }
-
   preloadImages();
-  setupLangGate();
   play();
 })();

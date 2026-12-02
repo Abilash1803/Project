@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ta" data-lang="ta">
+<html lang="en" data-lang="en">
 
 <head>
   <meta charset="UTF-8">
@@ -38,37 +38,6 @@
 </head>
 
 <body>
-  <!-- OPENING LANGUAGE CHOOSER -->
-  <div id="lang-gate" class="lang-gate" role="dialog" aria-modal="true" aria-label="Choose your language">
-    <div class="lang-gate__glow" aria-hidden="true"></div>
-    <svg class="lang-gate__kolam lang-gate__kolam--tl" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#C9A14A" stroke-width="1.4">
-      <path d="M6 26 Q6 6 26 6 M10 38 Q10 10 38 10" stroke-linecap="round" />
-      <circle cx="14" cy="14" r="2" fill="#F4A300" stroke="none" />
-    </svg>
-    <svg class="lang-gate__kolam lang-gate__kolam--br" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#C9A14A" stroke-width="1.4">
-      <path d="M6 26 Q6 6 26 6 M10 38 Q10 10 38 10" stroke-linecap="round" />
-      <circle cx="14" cy="14" r="2" fill="#F4A300" stroke="none" />
-    </svg>
-
-    <div class="lang-gate__card">
-      <p class="lang-gate__monogram" lang="en">S &amp; P</p>
-      <div class="lang-gate__divider" aria-hidden="true"></div>
-      <p class="lang-gate__prompt-ta heading-ta">மொழியைத் தேர்ந்தெடுக்கவும்</p>
-      <p class="lang-gate__prompt-en text-en" lang="en">Choose your language</p>
-
-      <div class="lang-gate__actions">
-        <button type="button" class="lang-btn" data-choose-lang="ta">
-          <span class="lang-btn__main heading-ta">தமிழ்</span>
-          <span class="lang-btn__sub text-en" lang="en">Tamil</span>
-        </button>
-        <button type="button" class="lang-btn" data-choose-lang="en">
-          <span class="lang-btn__main text-en" lang="en">English</span>
-          <span class="lang-btn__sub heading-ta">ஆங்கிலம்</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <template id="intro-tpl">
     <div id="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation intro">
       <div class="layer dots" aria-hidden="true"></div>
@@ -153,6 +122,12 @@
           <span class="gate-sp-initials" lang="en">SP</span>
         </span>
       </button>
+
+      <!-- Bottom-right compact language toggle (அ / A) -->
+      <div id="intro-lang-toggle" class="intro-lang-toggle" role="group" aria-label="Choose language">
+        <button type="button" class="intro-lang-btn" data-lang-choice="ta" aria-pressed="false" lang="ta">அ</button>
+        <button type="button" class="intro-lang-btn is-active" data-lang-choice="en" aria-pressed="true" lang="en">A</button>
+      </div>
     </div>
   </template>
 
@@ -228,9 +203,7 @@
         <p class="cover-date text-ta" id="s1-date-ta" data-lang-only="ta">13 · டிசம்பர் · 2026</p>
         <p class="cover-date text-en" id="s1-date" data-lang-only="en" lang="en">13 · December · 2026</p>
 
-        <button type="button" id="explore-btn" class="explore-btn">
-          <span class="text-ta" id="s1-cta-ta" data-lang-only="ta">தொடரவும்</span>
-          <span class="text-en" id="s1-cta-en" data-lang-only="en" lang="en">Explore</span>
+        <button type="button" id="explore-btn" class="explore-btn" aria-label="Scroll to next page">
           <span class="explore-arrow anim" aria-hidden="true">↓</span>
         </button>
       </div>
@@ -241,14 +214,24 @@
       <img class="scene-bg anim" src="assets/images/scene-2-nalangu.webp" width="768" height="1376" alt=""
         aria-hidden="true" loading="lazy" decoding="async">
       <div class="scene-card scene-card--top reveal-card anim">
-        <p class="card-badge-ta heading-ta" id="s2-badge-ta" data-lang-only="ta">நலங்கு &amp; மங்கள அழைப்பு</p>
+        <p class="card-badge-ta heading-ta" id="s2-badge-ta" data-lang-only="ta">திருமண அழைப்பு</p>
         <p class="invite-ta text-ta" id="s2-invite-ta" data-lang-only="ta">
           எங்கள் இல்லத் திருமண விழாவிற்கு தாங்கள் குடும்பத்துடன் வருகை தந்து மணமக்களை ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.
         </p>
+        <p class="invite-couple-ta heading-ta" data-lang-only="ta">
+          <span id="s2-groom-ta">சூர்யா</span>
+          <span class="amp-gold" aria-hidden="true"> &amp; </span>
+          <span id="s2-bride-ta">பிரியா</span>
+        </p>
 
-        <p class="card-badge-ta text-en" id="s2-badge-en" data-lang-only="en" lang="en">Nalangu &amp; Auspicious Invitation</p>
+        <p class="card-badge-ta text-en" id="s2-badge-en" data-lang-only="en" lang="en">Marriage Invitation</p>
         <p class="invite-ta text-en" id="s2-invite-en" data-lang-only="en" lang="en">
-          With the blessings of our parents and elders, we cordially invite you to grace the auspicious occasion of the marriage of Surya &amp; Priya.
+          With the blessings of our parents and elders, we cordially invite you to grace the auspicious occasion of the marriage of
+        </p>
+        <p class="invite-couple-en" data-lang-only="en" lang="en">
+          <span id="s2-groom-en">Surya</span>
+          <span class="amp-gold" aria-hidden="true"> &amp; </span>
+          <span id="s2-bride-en">Priya</span>
         </p>
       </div>
     </section>
@@ -280,8 +263,8 @@
         </p>
         <p class="muhurtham-time text-en" id="s3-muh-time" lang="en">4:00 AM – 5:30 AM</p>
         <p class="muhurtham-loc">
-          <span class="text-ta" id="s3-loc-ta" data-lang-only="ta">திருச்செந்தூர்</span>
-          <span class="text-en" id="s3-loc-en" data-lang-only="en" lang="en">THIRUCHENDUR</span>
+          <span class="text-ta" id="s3-loc-ta" data-lang-only="ta">திருச்செந்தூர் கோவில்</span>
+          <span class="text-en" id="s3-loc-en" data-lang-only="en" lang="en">THIRUCHENDUR TEMPLE</span>
         </p>
       </div>
     </section>
@@ -306,12 +289,12 @@
         </p>
         <h2 class="venue-name heading-ta" id="s4-venue-name-ta" data-lang-only="ta">ஜெய மஹால் (Jay Mahal)</h2>
         <h2 class="venue-name text-en" id="s4-venue-name" data-lang-only="en" lang="en">Jay Mahal</h2>
-        <p class="venue-address text-ta" id="s4-venue-addr-ta" data-lang-only="ta">செம்மறிக்குளம், தமிழ்நாடு – 628210 (திருச்செந்தூர்)</p>
-        <p class="venue-address text-en" id="s4-venue-addr" data-lang-only="en" lang="en">Semmarikulam, Tamil Nadu – 628210 (Thiruchendur)
+        <p class="venue-address text-ta" id="s4-venue-addr-ta" data-lang-only="ta">மெஞ்ஞானபுரம், தமிழ்நாடு – 628210 (திருச்செந்தூர்)</p>
+        <p class="venue-address text-en" id="s4-venue-addr" data-lang-only="en" lang="en">Megnanapuram, Tamil Nadu – 628210 (Thiruchendur)
         </p>
 
         <a id="map-link" class="map-btn"
-          href="https://www.google.com/maps/search/?api=1&query=Jay+Mahal+Semmarikulam+Thiruchendur" target="_blank"
+          href="https://www.google.com/maps/search/?api=1&query=Jay+Mahal+Megnanapuram+Thiruchendur" target="_blank"
           rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor"
             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

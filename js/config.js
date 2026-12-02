@@ -44,12 +44,12 @@ window.WEDDING_CONFIG = {
   },
 
   scene2: {
-    badgeTa: "நலங்கு & மங்கள அழைப்பு",
-    badgeEn: "Nalangu & Auspicious Invitation",
+    badgeTa: "திருமண அழைப்பு",
+    badgeEn: "Marriage Invitation",
     inviteTa:
       "எங்கள் இல்லத் திருமண விழாவிற்கு தாங்கள் குடும்பத்துடன் வருகை தந்து மணமக்களை ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.",
     inviteEn:
-      "With the blessings of our parents and elders, we cordially invite you to grace the auspicious occasion of the marriage of Surya & Priya.",
+      "With the blessings of our parents and elders, we cordially invite you to grace the auspicious occasion of the marriage of",
   },
 
   scene3: {
@@ -59,8 +59,8 @@ window.WEDDING_CONFIG = {
     monthTa: "டிசம்பர்",
     monthEn: "DECEMBER 2026",
     tamilCalendarDate: "", // Optional: fill in Tamil calendar date (e.g., கார்த்திகை 27)
-    locationTa: "திருச்செந்தூர்",
-    locationEn: "THIRUCHENDUR",
+    locationTa: "திருச்செந்தூர் கோவில்",
+    locationEn: "THIRUCHENDUR TEMPLE",
     muhurthamTa: "முகூர்த்தம்",
     muhurthamEn: "MUHURTHAM",
     muhurthamTime: "4:00 AM – 5:30 AM",
@@ -75,12 +75,12 @@ window.WEDDING_CONFIG = {
     venueLabelEn: "VENUE",
     venueNameTa: "ஜெய மஹால் (Jay Mahal)",
     venueName: "Jay Mahal",
-    venueAddressTa: "செம்மறிக்குளம், தமிழ்நாடு – 628210 (திருச்செந்தூர்)",
-    venueAddress: "Semmarikulam, Tamil Nadu – 628210 (Thiruchendur)",
+    venueAddressTa: "மெஞ்ஞானபுரம், தமிழ்நாடு – 628210 (திருச்செந்தூர்)",
+    venueAddress: "Megnanapuram, Tamil Nadu – 628210 (Thiruchendur)",
     mapLabelTa: "வழி காட்டு",
     mapLabelEn: "View on Map",
     mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=Jay+Mahal+Semmarikulam+Thiruchendur",
+      "https://www.google.com/maps/search/?api=1&query=Jay+Mahal+Megnanapuram+Thiruchendur",
   },
 
   scene5: {

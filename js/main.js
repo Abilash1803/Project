@@ -60,6 +60,10 @@
     setText("s2-badge-en", cfg.scene2?.badgeEn);
     setText("s2-invite-ta", cfg.scene2?.inviteTa);
     setText("s2-invite-en", cfg.scene2?.inviteEn);
+    setText("s2-groom-ta", cfg.scene1?.groomTa);
+    setText("s2-bride-ta", cfg.scene1?.brideTa);
+    setText("s2-groom-en", cfg.scene1?.groomEn);
+    setText("s2-bride-en", cfg.scene1?.brideEn);
 
     // Scene 3
     setText("s3-day-ta", cfg.scene3?.dayTa);
