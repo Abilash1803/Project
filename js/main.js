@@ -50,12 +50,14 @@
     setText("s1-bride-ta", cfg.scene1?.brideTa);
     setText("s1-groom-en", cfg.scene1?.groomEn);
     setText("s1-bride-en", cfg.scene1?.brideEn);
+    setText("s1-date-ta", cfg.scene1?.dateTextTa);
     setText("s1-date", cfg.scene1?.dateText);
     setText("s1-cta-ta", cfg.scene1?.ctaTa);
     setText("s1-cta-en", cfg.scene1?.ctaEn);
 
     // Scene 2
     setText("s2-badge-ta", cfg.scene2?.badgeTa);
+    setText("s2-badge-en", cfg.scene2?.badgeEn);
     setText("s2-invite-ta", cfg.scene2?.inviteTa);
     setText("s2-invite-en", cfg.scene2?.inviteEn);
 
@@ -80,10 +82,13 @@
     // Scene 4
     setText("s4-rec-ta", cfg.scene4?.receptionLabelTa);
     setText("s4-rec-en", cfg.scene4?.receptionLabelEn);
+    setText("s4-rec-time-ta", cfg.scene4?.receptionDateTimeTa);
     setText("s4-rec-time", cfg.scene4?.receptionDateTime);
     setText("s4-venue-ta", cfg.scene4?.venueLabelTa);
     setText("s4-venue-en", cfg.scene4?.venueLabelEn);
+    setText("s4-venue-name-ta", cfg.scene4?.venueNameTa);
     setText("s4-venue-name", cfg.scene4?.venueName);
+    setText("s4-venue-addr-ta", cfg.scene4?.venueAddressTa);
     setText("s4-venue-addr", cfg.scene4?.venueAddress);
     setText("s4-map-ta", cfg.scene4?.mapLabelTa);
     setText("s4-map-en", cfg.scene4?.mapLabelEn);
@@ -109,6 +114,7 @@
     setText("s5-blessing-ta", cfg.scene5?.passedBlessingTa);
     setText("s5-blessing-en", cfg.scene5?.passedBlessingEn);
     setText("s5-closing-ta", cfg.scene5?.closingTaPrimary);
+    setText("s5-closing-ta-body", cfg.scene5?.closingTaBody);
     setText("s5-closing-en1", cfg.scene5?.closingEn1);
     setText("s5-closing-en2", cfg.scene5?.closingEn2);
     setText("s5-closing-en3", cfg.scene5?.closingEn3);

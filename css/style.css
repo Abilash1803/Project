@@ -74,6 +74,15 @@ a {
   color: var(--gold);
 }
 
+/* Show only the chosen language inside the inner story scenes */
+html[data-lang="ta"] [data-lang-only="en"] {
+  display: none;
+}
+
+html[data-lang="en"] [data-lang-only="ta"] {
+  display: none;
+}
+
 /* ==========================================================================
    Story Shell & Scroll-Snap Scenes
    ========================================================================== */

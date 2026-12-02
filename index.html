@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="ta" data-lang="ta">
 
 <head>
   <meta charset="UTF-8">
@@ -38,6 +38,37 @@
 </head>
 
 <body>
+  <!-- OPENING LANGUAGE CHOOSER -->
+  <div id="lang-gate" class="lang-gate" role="dialog" aria-modal="true" aria-label="Choose your language">
+    <div class="lang-gate__glow" aria-hidden="true"></div>
+    <svg class="lang-gate__kolam lang-gate__kolam--tl" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#C9A14A" stroke-width="1.4">
+      <path d="M6 26 Q6 6 26 6 M10 38 Q10 10 38 10" stroke-linecap="round" />
+      <circle cx="14" cy="14" r="2" fill="#F4A300" stroke="none" />
+    </svg>
+    <svg class="lang-gate__kolam lang-gate__kolam--br" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#C9A14A" stroke-width="1.4">
+      <path d="M6 26 Q6 6 26 6 M10 38 Q10 10 38 10" stroke-linecap="round" />
+      <circle cx="14" cy="14" r="2" fill="#F4A300" stroke="none" />
+    </svg>
+
+    <div class="lang-gate__card">
+      <p class="lang-gate__monogram" lang="en">S &amp; P</p>
+      <div class="lang-gate__divider" aria-hidden="true"></div>
+      <p class="lang-gate__prompt-ta heading-ta">மொழியைத் தேர்ந்தெடுக்கவும்</p>
+      <p class="lang-gate__prompt-en text-en" lang="en">Choose your language</p>
+
+      <div class="lang-gate__actions">
+        <button type="button" class="lang-btn" data-choose-lang="ta">
+          <span class="lang-btn__main heading-ta">தமிழ்</span>
+          <span class="lang-btn__sub text-en" lang="en">Tamil</span>
+        </button>
+        <button type="button" class="lang-btn" data-choose-lang="en">
+          <span class="lang-btn__main text-en" lang="en">English</span>
+          <span class="lang-btn__sub heading-ta">ஆங்கிலம்</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <template id="intro-tpl">
     <div id="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation intro">
       <div class="layer dots" aria-hidden="true"></div>
@@ -173,24 +204,33 @@
         <circle cx="18" cy="78" r="2.6" fill="#C9A14A" />
       </svg>
       <div class="scene-card scene-card--cover reveal-card anim">
-        <p class="invocation-ta heading-ta" id="s1-inv-ta">ஸ்ரீ கணேசாய நமஹ</p>
-        <p class="invocation-en text-en" id="s1-inv-en" lang="en">|| Shree Ganeshaya Namah ||</p>
+        <p class="invocation-ta heading-ta" id="s1-inv-ta" data-lang-only="ta">ஸ்ரீ கணேசாய நமஹ</p>
+        <p class="invocation-en text-en" id="s1-inv-en" data-lang-only="en" lang="en">|| Shree Ganeshaya Namah ||</p>
 
         <div class="card-divider anim" aria-hidden="true"></div>
 
-        <p class="cover-kicker-ta heading-ta" id="s1-kicker-ta">திருமண அழைப்பிதழ்</p>
-        <p class="cover-kicker-en text-en" id="s1-kicker-en" lang="en">Wedding Invitation</p>
+        <p class="cover-kicker-ta heading-ta" id="s1-kicker-ta" data-lang-only="ta">திருமண அழைப்பிதழ்</p>
+        <p class="cover-kicker-en text-en" id="s1-kicker-en" data-lang-only="en" lang="en">Wedding Invitation</p>
 
-        <h1 class="cover-names-en" id="s1-heading" tabindex="-1" lang="en">
-          <span id="s1-groom-en">Surya</span>
-          <span class="amp-gold" aria-hidden="true"> &amp; </span>
-          <span id="s1-bride-en">Priya</span>
+        <h1 class="cover-names-en" id="s1-heading" tabindex="-1">
+          <span class="heading-ta" data-lang-only="ta">
+            <span id="s1-groom-ta">சூர்யா</span>
+            <span class="amp-gold" aria-hidden="true"> &amp; </span>
+            <span id="s1-bride-ta">பிரியா</span>
+          </span>
+          <span data-lang-only="en" lang="en">
+            <span id="s1-groom-en">Surya</span>
+            <span class="amp-gold" aria-hidden="true"> &amp; </span>
+            <span id="s1-bride-en">Priya</span>
+          </span>
         </h1>
 
-        <p class="cover-date text-en" id="s1-date" lang="en">13 · December · 2026</p>
+        <p class="cover-date text-ta" id="s1-date-ta" data-lang-only="ta">13 · டிசம்பர் · 2026</p>
+        <p class="cover-date text-en" id="s1-date" data-lang-only="en" lang="en">13 · December · 2026</p>
 
         <button type="button" id="explore-btn" class="explore-btn">
-          <span class="text-en" id="s1-cta-en" lang="en">Explore</span>
+          <span class="text-ta" id="s1-cta-ta" data-lang-only="ta">தொடரவும்</span>
+          <span class="text-en" id="s1-cta-en" data-lang-only="en" lang="en">Explore</span>
           <span class="explore-arrow anim" aria-hidden="true">↓</span>
         </button>
       </div>
@@ -201,9 +241,14 @@
       <img class="scene-bg anim" src="assets/images/scene-2-nalangu.webp" width="768" height="1376" alt=""
         aria-hidden="true" loading="lazy" decoding="async">
       <div class="scene-card scene-card--top reveal-card anim">
-        <p class="card-badge-ta heading-ta" id="s2-badge-ta">நலங்கு &amp; மங்கள அழைப்பு</p>
-        <p class="invite-ta text-ta" id="s2-invite-ta">
+        <p class="card-badge-ta heading-ta" id="s2-badge-ta" data-lang-only="ta">நலங்கு &amp; மங்கள அழைப்பு</p>
+        <p class="invite-ta text-ta" id="s2-invite-ta" data-lang-only="ta">
           எங்கள் இல்லத் திருமண விழாவிற்கு தாங்கள் குடும்பத்துடன் வருகை தந்து மணமக்களை ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.
+        </p>
+
+        <p class="card-badge-ta text-en" id="s2-badge-en" data-lang-only="en" lang="en">Nalangu &amp; Auspicious Invitation</p>
+        <p class="invite-ta text-en" id="s2-invite-en" data-lang-only="en" lang="en">
+          With the blessings of our parents and elders, we cordially invite you to grace the auspicious occasion of the marriage of Surya &amp; Priya.
         </p>
       </div>
     </section>
@@ -214,30 +259,29 @@
         aria-hidden="true" loading="lazy" decoding="async">
       <div class="scene-card scene-card--top kanjivaram-frame reveal-card anim">
         <p class="date-day">
-          <span class="heading-ta" id="s3-day-ta">ஞாயிறு</span>
-          <span aria-hidden="true"> · </span>
-          <span class="text-en" id="s3-day-en" lang="en">SUNDAY</span>
+          <span class="heading-ta" id="s3-day-ta" data-lang-only="ta">ஞாயிறு</span>
+          <span class="text-en" id="s3-day-en" data-lang-only="en" lang="en">SUNDAY</span>
         </p>
         <p class="date-num text-en" id="s3-date-num" lang="en">13</p>
         <p class="date-month">
-          <span class="heading-ta" id="s3-month-ta">டிசம்பர்</span>
-          <span aria-hidden="true"> · </span>
-          <span class="text-en" id="s3-month-en" lang="en">DECEMBER 2026</span>
+          <span class="heading-ta" data-lang-only="ta">
+            <span id="s3-month-ta">டிசம்பர்</span>
+            <span class="text-en" lang="en"> 2026</span>
+          </span>
+          <span class="text-en" id="s3-month-en" data-lang-only="en" lang="en">DECEMBER 2026</span>
         </p>
-        <p class="date-tamil-cal text-ta" id="s3-tamil-cal" hidden></p>
+        <p class="date-tamil-cal text-ta" id="s3-tamil-cal" data-lang-only="ta" hidden></p>
 
         <div class="card-divider anim" aria-hidden="true"></div>
 
         <p class="muhurtham-label">
-          <span class="heading-ta" id="s3-muh-ta">முகூர்த்தம்</span>
-          <span aria-hidden="true"> · </span>
-          <span class="text-en" id="s3-muh-en" lang="en">MUHURTHAM</span>
+          <span class="heading-ta" id="s3-muh-ta" data-lang-only="ta">முகூர்த்தம்</span>
+          <span class="text-en" id="s3-muh-en" data-lang-only="en" lang="en">MUHURTHAM</span>
         </p>
         <p class="muhurtham-time text-en" id="s3-muh-time" lang="en">4:00 AM – 5:30 AM</p>
         <p class="muhurtham-loc">
-          <span class="text-ta" id="s3-loc-ta">திருச்செந்தூர்</span>
-          <span aria-hidden="true"> · </span>
-          <span class="text-en" id="s3-loc-en" lang="en">THIRUCHENDUR</span>
+          <span class="text-ta" id="s3-loc-ta" data-lang-only="ta">திருச்செந்தூர்</span>
+          <span class="text-en" id="s3-loc-en" data-lang-only="en" lang="en">THIRUCHENDUR</span>
         </p>
       </div>
     </section>
@@ -248,21 +292,22 @@
         aria-hidden="true" loading="lazy" decoding="async">
       <div class="scene-card scene-card--top scene-card--royal reveal-card anim">
         <p class="section-label">
-          <span class="heading-ta" id="s4-rec-ta">வரவேற்பு</span>
-          <span aria-hidden="true"> · </span>
-          <span class="text-en" id="s4-rec-en" lang="en">RECEPTION</span>
+          <span class="heading-ta" id="s4-rec-ta" data-lang-only="ta">வரவேற்பு</span>
+          <span class="text-en" id="s4-rec-en" data-lang-only="en" lang="en">RECEPTION</span>
         </p>
-        <p class="reception-time text-en" id="s4-rec-time" lang="en">13 December 2026, 10:30 AM – 2:00 PM</p>
+        <p class="reception-time text-ta" id="s4-rec-time-ta" data-lang-only="ta">13 டிசம்பர் 2026, 10:30 AM – 2:00 PM</p>
+        <p class="reception-time text-en" id="s4-rec-time" data-lang-only="en" lang="en">13 December 2026, 10:30 AM – 2:00 PM</p>
 
         <div class="card-divider anim" aria-hidden="true"></div>
 
         <p class="section-label">
-          <span class="heading-ta" id="s4-venue-ta">திருமண மண்டபம்</span>
-          <span aria-hidden="true"> · </span>
-          <span class="text-en" id="s4-venue-en" lang="en">VENUE</span>
+          <span class="heading-ta" id="s4-venue-ta" data-lang-only="ta">திருமண மண்டபம்</span>
+          <span class="text-en" id="s4-venue-en" data-lang-only="en" lang="en">VENUE</span>
         </p>
-        <h2 class="venue-name text-en" id="s4-venue-name" lang="en">Jay Mahal</h2>
-        <p class="venue-address text-en" id="s4-venue-addr" lang="en">Semmarikulam, Tamil Nadu – 628210 (Thiruchendur)
+        <h2 class="venue-name heading-ta" id="s4-venue-name-ta" data-lang-only="ta">ஜெய மஹால் (Jay Mahal)</h2>
+        <h2 class="venue-name text-en" id="s4-venue-name" data-lang-only="en" lang="en">Jay Mahal</h2>
+        <p class="venue-address text-ta" id="s4-venue-addr-ta" data-lang-only="ta">செம்மறிக்குளம், தமிழ்நாடு – 628210 (திருச்செந்தூர்)</p>
+        <p class="venue-address text-en" id="s4-venue-addr" data-lang-only="en" lang="en">Semmarikulam, Tamil Nadu – 628210 (Thiruchendur)
         </p>
 
         <a id="map-link" class="map-btn"
@@ -273,9 +318,8 @@
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
             <circle cx="12" cy="10" r="3" />
           </svg>
-          <span class="text-ta" id="s4-map-ta">வழி காட்டு</span>
-          <span aria-hidden="true">·</span>
-          <span class="text-en" id="s4-map-en" lang="en">View on Map</span>
+          <span class="text-ta" id="s4-map-ta" data-lang-only="ta">வழி காட்டு</span>
+          <span class="text-en" id="s4-map-en" data-lang-only="en" lang="en">View on Map</span>
         </a>
       </div>
     </section>
@@ -285,60 +329,62 @@
       <img class="scene-bg anim" src="assets/images/scene-5-closing.webp" width="768" height="1376" alt=""
         aria-hidden="true" loading="lazy" decoding="async">
       <div class="scene-card scene-card--closing reveal-card anim">
-        <p class="section-label">
+        <p class="section-label" data-lang-only="ta">
           <span class="heading-ta" id="s5-cd-ta">சுப முகூர்த்தத்திற்கு</span>
         </p>
-        <p class="cd-label-en text-en" id="s5-cd-en" lang="en">COUNTING DOWN TO MUHURTHAM</p>
+        <p class="cd-label-en text-en" id="s5-cd-en" data-lang-only="en" lang="en">COUNTING DOWN TO MUHURTHAM</p>
 
         <!-- Live Countdown Grid -->
         <div id="countdown-grid" class="countdown-grid" aria-live="off">
           <div class="cd-cell">
             <span class="cd-value" id="cd-days">00</span>
-            <span class="cd-unit-ta text-ta" id="cd-days-ta">நாட்கள்</span>
-            <span class="cd-unit-en text-en" id="cd-days-en" lang="en">Days</span>
+            <span class="cd-unit-ta text-ta" id="cd-days-ta" data-lang-only="ta">நாட்கள்</span>
+            <span class="cd-unit-en text-en" id="cd-days-en" data-lang-only="en" lang="en">Days</span>
           </div>
           <div class="cd-cell">
             <span class="cd-value" id="cd-hours">00</span>
-            <span class="cd-unit-ta text-ta" id="cd-hours-ta">மணி</span>
-            <span class="cd-unit-en text-en" id="cd-hours-en" lang="en">Hours</span>
+            <span class="cd-unit-ta text-ta" id="cd-hours-ta" data-lang-only="ta">மணி</span>
+            <span class="cd-unit-en text-en" id="cd-hours-en" data-lang-only="en" lang="en">Hours</span>
           </div>
           <div class="cd-cell">
             <span class="cd-value" id="cd-mins">00</span>
-            <span class="cd-unit-ta text-ta" id="cd-mins-ta">நிமிடம்</span>
-            <span class="cd-unit-en text-en" id="cd-mins-en" lang="en">Mins</span>
+            <span class="cd-unit-ta text-ta" id="cd-mins-ta" data-lang-only="ta">நிமிடம்</span>
+            <span class="cd-unit-en text-en" id="cd-mins-en" data-lang-only="en" lang="en">Mins</span>
           </div>
           <div class="cd-cell">
             <span class="cd-value" id="cd-secs">00</span>
-            <span class="cd-unit-ta text-ta" id="cd-secs-ta">வினாடி</span>
-            <span class="cd-unit-en text-en" id="cd-secs-en" lang="en">Secs</span>
+            <span class="cd-unit-ta text-ta" id="cd-secs-ta" data-lang-only="ta">வினாடி</span>
+            <span class="cd-unit-en text-en" id="cd-secs-en" data-lang-only="en" lang="en">Secs</span>
           </div>
         </div>
 
         <!-- Shown once wedding time has passed -->
         <div id="countdown-passed" class="countdown-passed" hidden>
-          <p class="passed-ta heading-ta" id="s5-passed-ta">இன்றே திருநாள்</p>
-          <p class="passed-en text-en" id="s5-passed-en" lang="en">Today is the day</p>
-          <p class="passed-blessing-ta text-ta" id="s5-blessing-ta"></p>
-          <p class="passed-blessing-en text-en" id="s5-blessing-en" lang="en"></p>
+          <p class="passed-ta heading-ta" id="s5-passed-ta" data-lang-only="ta">இன்றே திருநாள்</p>
+          <p class="passed-en text-en" id="s5-passed-en" data-lang-only="en" lang="en">Today is the day</p>
+          <p class="passed-blessing-ta text-ta" id="s5-blessing-ta" data-lang-only="ta"></p>
+          <p class="passed-blessing-en text-en" id="s5-blessing-en" data-lang-only="en" lang="en"></p>
         </div>
 
         <div class="card-divider anim" aria-hidden="true"></div>
 
-        <p class="closing-ta heading-ta" id="s5-closing-ta">தங்கள் வருகையே எங்கள் மகிழ்ச்சி</p>
-        <p class="closing-en text-en" id="s5-closing-en1" lang="en">
+        <p class="closing-ta heading-ta" id="s5-closing-ta" data-lang-only="ta">தங்கள் வருகையே எங்கள் மகிழ்ச்சி</p>
+        <p class="closing-en text-ta" id="s5-closing-ta-body" data-lang-only="ta">
+          உங்கள் வருகையும் ஆசிகளும் எங்கள் திருமண நாளை மேலும் இனிமையாக்கும்.
+        </p>
+        <p class="closing-en text-en" id="s5-closing-en1" data-lang-only="en" lang="en">
           Your presence and blessings will make our special day even more memorable.
         </p>
-        <p class="closing-en text-en" id="s5-closing-en2" lang="en">
+        <p class="closing-en text-en" id="s5-closing-en2" data-lang-only="en" lang="en">
           Kindly grace us with your presence and blessings.
         </p>
         <p class="closing-see-you">
-          <span class="text-en" id="s5-closing-en3" lang="en">See you there!</span>
-          <span aria-hidden="true"> · </span>
-          <span class="heading-ta" id="s5-closing-end">வருக! வருக!</span>
+          <span class="text-en" id="s5-closing-en3" data-lang-only="en" lang="en">See you there!</span>
+          <span class="heading-ta" id="s5-closing-end" data-lang-only="ta">வருக! வருக!</span>
         </p>
 
-        <p class="family-by-ta text-ta" id="s5-family-ta">அன்புடன் அழைக்கின்றோம்</p>
-        <p class="family-by-en text-en" id="s5-family-en" lang="en">With warm regards</p>
+        <p class="family-by-ta text-ta" id="s5-family-ta" data-lang-only="ta">அன்புடன் அழைக்கின்றோம்</p>
+        <p class="family-by-en text-en" id="s5-family-en" data-lang-only="en" lang="en">With warm regards</p>
       </div>
     </section>
   </main>

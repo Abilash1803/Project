@@ -37,6 +37,7 @@ window.WEDDING_CONFIG = {
     brideTa: "பிரியா",
     groomEn: "Surya",
     brideEn: "Priya",
+    dateTextTa: "13 · டிசம்பர் · 2026",
     dateText: "13 · December · 2026",
     ctaTa: "தொடரவும்",
     ctaEn: "Explore",
@@ -44,10 +45,11 @@ window.WEDDING_CONFIG = {
 
   scene2: {
     badgeTa: "நலங்கு & மங்கள அழைப்பு",
+    badgeEn: "Nalangu & Auspicious Invitation",
     inviteTa:
       "எங்கள் இல்லத் திருமண விழாவிற்கு தாங்கள் குடும்பத்துடன் வருகை தந்து மணமக்களை ஆசீர்வதிக்க அன்புடன் அழைக்கிறோம்.",
     inviteEn:
-      "With the blessings of our parents and elders, we cordially invite you to grace the auspicious occasion of The Marriage of",
+      "With the blessings of our parents and elders, we cordially invite you to grace the auspicious occasion of the marriage of Surya & Priya.",
   },
 
   scene3: {
@@ -67,10 +69,13 @@ window.WEDDING_CONFIG = {
   scene4: {
     receptionLabelTa: "வரவேற்பு",
     receptionLabelEn: "RECEPTION",
+    receptionDateTimeTa: "13 டிசம்பர் 2026, 10:30 AM – 2:00 PM",
     receptionDateTime: "13 December 2026, 10:30 AM – 2:00 PM",
     venueLabelTa: "திருமண மண்டபம்",
     venueLabelEn: "VENUE",
+    venueNameTa: "ஜெய மஹால் (Jay Mahal)",
     venueName: "Jay Mahal",
+    venueAddressTa: "செம்மறிக்குளம், தமிழ்நாடு – 628210 (திருச்செந்தூர்)",
     venueAddress: "Semmarikulam, Tamil Nadu – 628210 (Thiruchendur)",
     mapLabelTa: "வழி காட்டு",
     mapLabelEn: "View on Map",
@@ -99,6 +104,8 @@ window.WEDDING_CONFIG = {
     passedBlessingEn:
       "May Lord Murugan bless Surya & Priya with a lifetime of love and harmony.",
     closingTaPrimary: "தங்கள் வருகையே எங்கள் மகிழ்ச்சி",
+    closingTaBody:
+      "உங்கள் வருகையும் ஆசிகளும் எங்கள் திருமண நாளை மேலும் இனிமையாக்கும்.",
     closingEn1:
       "Your presence and blessings will make our special day even more memorable.",
     closingEn2: "Kindly grace us with your presence and blessings.",
