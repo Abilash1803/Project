@@ -686,6 +686,22 @@ body.is-intro-locked {
   animation: introUp 0.9s 6.5s ease-out forwards;
 }
 
+html[data-lang="en"] #intro .ta,
+html[data-lang="en"] #intro .dv {
+  display: none;
+}
+
+html[data-lang="en"] #intro .txt {
+  top: 81%;
+}
+
+html[data-lang="en"] #intro .en {
+  --intro-en-ls: 0.22em;
+  font-size: clamp(1rem, 4.3vw, 1.28rem);
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+}
+
 @keyframes introUp {
   from {
     opacity: 0;
@@ -695,7 +711,7 @@ body.is-intro-locked {
   to {
     opacity: 0.9;
     transform: none;
-    letter-spacing: 0.32em;
+    letter-spacing: var(--intro-en-ls, 0.32em);
   }
 }
 
