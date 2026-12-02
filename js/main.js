@@ -236,13 +236,7 @@
       (entries) => {
         for (const entry of entries) {
           entry.target.classList.toggle("is-in-view", entry.isIntersecting);
-          if (!entry.isIntersecting) {
-            if (entry.target.id !== "scene-1" || introFinished) {
-              entry.target.classList.remove("is-revealed");
-            }
-            continue;
-          }
-          if (entry.intersectionRatio >= 0.45) {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
             if (entry.target.id === "scene-1" && !introFinished) continue;
             const wasRevealed = entry.target.classList.contains("is-revealed");
             entry.target.classList.add("is-revealed");
@@ -254,7 +248,7 @@
           }
         }
       },
-      { root: shell, threshold: [0, 0.15, 0.45] }
+      { root: shell, threshold: [0.15, 0.45] }
     );
 
     scenes.forEach((scene) => observer.observe(scene));

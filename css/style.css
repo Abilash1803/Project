@@ -85,8 +85,8 @@ a {
   height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
-  scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: y proximity;
   scrollbar-width: none;
   -ms-overflow-style: none;
   background-color: var(--ivory);
@@ -102,7 +102,6 @@ a {
   width: 100%;
   min-height: 100dvh;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
   box-sizing: border-box;
   padding:
     calc(54px + env(safe-area-inset-top, 0px))
@@ -150,9 +149,6 @@ a {
   z-index: 10;
   width: 100%;
   max-width: 344px;
-  max-height: calc(100dvh - 82px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
-  overflow-y: auto;
-  overscroll-behavior: contain;
   padding: 20px 18px;
   box-sizing: border-box;
   border-radius: 18px;
@@ -520,6 +516,7 @@ a {
   .scene-card {
     padding: 14px 15px;
     max-height: calc(100dvh - 64px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+    overflow-y: auto;
   }
 
   .scene-card--top {
