@@ -1,0 +1,735 @@
+/* ==========================================================================
+   PEACOCK & MANDALA WEDDING INTRO (Scoped to #intro, ~9s paced sequence)
+   ========================================================================== */
+
+body.is-intro-locked {
+  overflow: hidden;
+}
+
+#intro {
+  --mar: #6b0f1f;
+  --mar2: #4a0a16;
+  --sand: #e9d3ad;
+  --sand2: #f6ead2;
+  --wh: #fffdf8;
+  --gold: #c9962f;
+
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--shell-max-width);
+  height: 100dvh;
+  z-index: 90;
+  overflow: hidden;
+  font-family: "Tiro Tamil", "Cormorant Garamond", serif;
+  color: var(--mar);
+  background: radial-gradient(circle at 50% 42%, var(--wh) 0, var(--sand2) 58%, var(--sand) 100%);
+}
+
+#intro.is-opened {
+  animation: introExit 0.8s ease-in 8.2s forwards;
+}
+
+/* Pause all reveal/door animations until the user taps the center SP badge */
+#intro:not(.is-opened),
+#intro:not(.is-opened) .dots,
+#intro:not(.is-opened) .intro-scene,
+#intro:not(.is-opened) .art,
+#intro:not(.is-opened) .glint,
+#intro:not(.is-opened) .zoom,
+#intro:not(.is-opened) .halo,
+#intro:not(.is-opened) .rays,
+#intro:not(.is-opened) .pshim,
+#intro:not(.is-opened) .eg,
+#intro:not(.is-opened) .dust,
+#intro:not(.is-opened) .diya,
+#intro:not(.is-opened) .fl,
+#intro:not(.is-opened) .dglow,
+#intro:not(.is-opened) .gw,
+#intro:not(.is-opened) .gar,
+#intro:not(.is-opened) .bell,
+#intro:not(.is-opened) .ta,
+#intro:not(.is-opened) .ta s b,
+#intro:not(.is-opened) .dv,
+#intro:not(.is-opened) .dv u,
+#intro:not(.is-opened) .en,
+#intro:not(.is-opened) .pt,
+#intro:not(.is-opened) .sp,
+#intro:not(.is-opened) .door,
+#intro:not(.is-opened) .seam {
+  animation-play-state: paused !important;
+}
+
+#intro *,
+#intro *::before,
+#intro *::after {
+  box-sizing: border-box;
+}
+
+@keyframes introExit {
+  to {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.05);
+  }
+}
+
+#intro .layer {
+  position: absolute;
+  inset: 0;
+}
+
+#intro .dots {
+  background-image: radial-gradient(rgba(107, 15, 31, 0.12) 1.3px, transparent 1.6px);
+  background-size: 26px 26px;
+  opacity: 0;
+  animation: introFin 2.2s 1.2s forwards;
+  -webkit-mask: radial-gradient(circle at 50% 42%, transparent 25%, #000 90%);
+  mask: radial-gradient(circle at 50% 42%, transparent 25%, #000 90%);
+}
+
+@keyframes introFin {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Intro Artwork Scene */
+#intro .intro-scene {
+  --h: min(84svh, 168vw);
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  height: var(--h);
+  width: calc(var(--h) * 0.5625);
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  transition: transform 1.4s cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+#intro .intro-scene.up {
+  transform: scale(0.8);
+}
+
+#intro .art {
+  position: absolute;
+  inset: 0;
+  background: url("../assets/images/intro-peacock-art.webp") center / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(180deg, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(180deg, transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+  animation: introArtIn 2.0s 2.0s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+@keyframes introArtIn {
+  from {
+    opacity: 0;
+    transform: translateY(7%) scale(1.08);
+    filter: blur(8px) brightness(1.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+#intro .glint {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(38.6% 16.3%, 53.4% 33.7%, 52% 37.1%, 48.6% 39%, 47.3% 85%, 43.4% 86%, 41.7% 39%, 29.5% 36%);
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.95) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat;
+  mix-blend-mode: screen;
+  animation: introGlint 1.4s 3.8s ease-in-out, introGlint 1.4s 6.2s ease-in-out;
+}
+
+@keyframes introGlint {
+  to {
+    background-position: 150% 0;
+  }
+}
+
+#intro .intro-scene svg.ov {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+#intro .zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 42%;
+  animation: introKb 7s 2.0s ease-out forwards;
+}
+
+@keyframes introKb {
+  to {
+    transform: scale(1.035);
+  }
+}
+
+#intro .halo {
+  position: absolute;
+  left: 50.3%;
+  top: 12.7%;
+  width: 34%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 224, 140, 0.75), rgba(255, 200, 90, 0.25) 40%, transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: introHalo 3.0s 3.2s ease-in-out infinite;
+}
+
+@keyframes introHalo {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.15);
+  }
+}
+
+#intro .rays {
+  position: absolute;
+  left: 50.3%;
+  top: 12.7%;
+  width: 90%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 214, 120, 0) 0 7deg, rgba(255, 214, 120, 0.28) 7deg 10deg);
+  -webkit-mask: radial-gradient(circle, transparent 8%, #000 14%, transparent 62%);
+  mask: radial-gradient(circle, transparent 8%, #000 14%, transparent 62%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: introRf 2.0s 3.0s forwards, introRs 40s linear infinite;
+}
+
+@keyframes introRf {
+  to {
+    opacity: 0.75;
+  }
+}
+
+@keyframes introRs {
+  to {
+    rotate: 360deg;
+  }
+}
+
+#intro .pshim {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(66% 41.5%, 72.5% 43%, 74.5% 51%, 71% 57%, 75.5% 62%, 77% 69%, 68% 67.5%, 53% 64%, 54% 57%, 60% 52%, 62% 46%);
+  background: linear-gradient(110deg, transparent 38%, rgba(150, 255, 240, 0.7) 50%, transparent 62%) -160% 0 / 260% 100% no-repeat;
+  mix-blend-mode: screen;
+  animation: introGlint 1.8s 4.4s ease-in-out, introGlint 1.8s 6.6s ease-in-out;
+}
+
+#intro .eg {
+  fill: url(#eg1);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: introEgp 2.6s ease-in-out infinite;
+}
+
+@keyframes introEgp {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+#intro .dust {
+  position: absolute;
+  bottom: -2%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d0, #e8b94a 55%, transparent 70%);
+  opacity: 0;
+  z-index: 8;
+  animation: introRise linear infinite;
+}
+
+@keyframes introRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  15% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), -105vh) scale(1.1);
+  }
+}
+
+#intro .diya {
+  position: absolute;
+  bottom: 2.2%;
+  width: 46px;
+  z-index: 12;
+  opacity: 0;
+  animation: introFin 1.1s 5.2s forwards;
+}
+
+#intro .fl {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: introFlick 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes introFlick {
+  0% {
+    transform: scale(1, 1) rotate(-3deg);
+  }
+  50% {
+    transform: scale(0.92, 1.1) rotate(2deg);
+  }
+  100% {
+    transform: scale(1.05, 0.95) rotate(-1deg);
+  }
+}
+
+#intro .dglow {
+  animation: introDg 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes introDg {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Garlands & Bells */
+#intro .gw {
+  position: absolute;
+  top: 0;
+  z-index: 6;
+  clip-path: inset(0 0 100% 0);
+  animation: introGl 1.8s cubic-bezier(0.3, 0.7, 0.3, 1) forwards;
+}
+
+@keyframes introGl {
+  to {
+    clip-path: inset(0);
+  }
+}
+
+#intro .gar {
+  transform-origin: 50% 0;
+  animation: introSway 4s ease-in-out infinite alternate;
+}
+
+@keyframes introSway {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+
+#intro .gar span {
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #f1e4c8);
+  box-shadow: 0 1px 2px rgba(107, 15, 31, 0.35);
+  margin: 0 auto 1px;
+}
+
+#intro .bell {
+  position: absolute;
+  top: -4px;
+  width: 34px;
+  z-index: 7;
+  transform-origin: 50% 0;
+  opacity: 0;
+  animation: introBin 0.8s 1.3s both, introRing 2.2s 2.1s ease-in-out infinite alternate;
+}
+
+@keyframes introBin {
+  from {
+    translate: 0 -60px;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes introRing {
+  from {
+    rotate: -11deg;
+    opacity: 1;
+  }
+  to {
+    rotate: 11deg;
+    opacity: 1;
+  }
+}
+
+/* Title Text */
+#intro .txt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 77.5%;
+  text-align: center;
+  z-index: 10;
+  padding: 0 6vw;
+}
+
+#intro .ta {
+  font-size: clamp(1.45rem, 6.8vw, 2.05rem);
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.38em;
+  text-shadow: 0 0 0 rgba(201, 150, 47, 0);
+  animation: introTg 2.4s 6.6s ease-in-out infinite alternate;
+}
+
+#intro .ta-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+@keyframes introTg {
+  to {
+    text-shadow: 0 0 14px rgba(201, 150, 47, 0.65);
+  }
+}
+
+#intro .ta s {
+  display: inline-block;
+  overflow: hidden;
+  text-decoration: none;
+  padding: 0.28em 0.02em;
+}
+
+#intro .ta s b {
+  display: block;
+  font-weight: 400;
+  transform: translateY(115%) rotate(6deg);
+  animation: introCh 0.75s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+  animation-delay: calc(5.7s + var(--i) * 0.05s);
+}
+
+@keyframes introCh {
+  to {
+    transform: none;
+  }
+}
+
+#intro .dv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0 8px;
+  opacity: 0;
+  animation: introFin 0.8s 6.3s forwards;
+}
+
+#intro .dv u {
+  height: 1px;
+  width: 0;
+  background: linear-gradient(90deg, transparent, var(--mar));
+  animation: introLn 0.9s 6.3s forwards;
+}
+
+#intro .dv u + u {
+  background: linear-gradient(270deg, transparent, var(--mar));
+}
+
+#intro .dv em {
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  rotate: 45deg;
+}
+
+@keyframes introLn {
+  to {
+    width: 70px;
+  }
+}
+
+#intro .en {
+  font-style: italic;
+  font-size: clamp(0.9rem, 4vw, 1.15rem);
+  letter-spacing: 0.32em;
+  padding-left: 0.32em;
+  color: var(--mar2);
+  opacity: 0;
+  animation: introUp 0.9s 6.5s ease-out forwards;
+}
+
+@keyframes introUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    letter-spacing: 0.6em;
+  }
+  to {
+    opacity: 0.9;
+    transform: none;
+    letter-spacing: 0.32em;
+  }
+}
+
+#intro .pt {
+  position: absolute;
+  top: -6%;
+  z-index: 8;
+  opacity: 0;
+  animation: introFall linear forwards;
+}
+
+@keyframes introFall {
+  10% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--dx), 112vh) rotate(var(--r));
+    opacity: 0.9;
+  }
+}
+
+#intro .sp {
+  position: absolute;
+  z-index: 9;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0;
+  animation: introTw2 1.8s ease-in-out infinite;
+}
+
+@keyframes introTw2 {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+}
+
+/* Doors, Artwork, Seam & Center SP Medallion */
+#intro .door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  z-index: 30;
+  overflow: hidden;
+  background-color: #0D1714;
+  background-image: url("../assets/images/intro-gate.webp");
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+#intro .door.l {
+  left: 0;
+  background-position: left center;
+  border-right: 1px solid rgba(255, 240, 179, 0.55);
+  animation: introOl 2.8s cubic-bezier(0.65, 0, 0.25, 1) 0.25s forwards;
+}
+
+#intro .door.r {
+  right: 0;
+  background-position: right center;
+  border-left: 1px solid rgba(255, 240, 179, 0.55);
+  animation: introOr 2.8s cubic-bezier(0.65, 0, 0.25, 1) 0.25s forwards;
+}
+
+/* Center SP Gold Medallion Button */
+#intro .gate-sp-btn {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  z-index: 40;
+  min-width: 84px;
+  min-height: 84px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+#intro .gate-sp-glow {
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 150, 0.85) 0%, rgba(244, 163, 0, 0.35) 55%, transparent 75%);
+  animation: spPulse 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#intro .gate-sp-heart-wrap {
+  position: relative;
+  width: 76px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(244, 163, 0, 0.4));
+  animation: spHeartbeat 1.8s ease-in-out infinite;
+}
+
+#intro .gate-sp-heart {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#intro .gate-sp-initials {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #4A1512;
+  text-shadow: 0 1px 0 rgba(255, 247, 214, 0.75);
+}
+
+#intro.is-opened .gate-sp-btn {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.25);
+  pointer-events: none;
+}
+
+@keyframes spHeartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.09);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.06);
+  }
+  58% {
+    transform: scale(1);
+  }
+}
+
+@keyframes spPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  45% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes introOl {
+  to {
+    transform: translateX(-103%);
+  }
+}
+
+@keyframes introOr {
+  to {
+    transform: translateX(103%);
+  }
+}
+
+#intro .seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  z-index: 31;
+  background: #fff;
+  box-shadow: 0 0 22px 8px rgba(255, 235, 190, 0.9);
+  animation: introSeam 1.1s 0.05s ease-in-out forwards;
+}
+
+@keyframes introSeam {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1) scaleX(12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #intro,
+  #intro * {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+}
+
+body.is-paused #intro,
+body.is-paused #intro * {
+  animation-play-state: paused !important;
+}

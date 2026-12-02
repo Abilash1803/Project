@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Animations — Smooth Element Placement & Steady Typography
+   Transform & Opacity Only, Reduced-Motion & Visibility Safe
+   ========================================================================== */
+
+.reveal-card {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scene.is-revealed .reveal-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered line-by-line placement: elements glide smoothly into place and stay steady */
+@media (prefers-reduced-motion: no-preference) {
+  .scene-card > * {
+    opacity: 0;
+  }
+
+  .scene.is-revealed .scene-card > * {
+    animation: letterPlace 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .scene.is-revealed .scene-card > .card-divider {
+    transform-origin: center;
+    animation: dividerPlace 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .scene.is-revealed .scene-card > *:nth-child(1) { animation-delay: 0.10s; }
+  .scene.is-revealed .scene-card > *:nth-child(2) { animation-delay: 0.22s; }
+  .scene.is-revealed .scene-card > *:nth-child(3) { animation-delay: 0.34s; }
+  .scene.is-revealed .scene-card > *:nth-child(4) { animation-delay: 0.46s; }
+  .scene.is-revealed .scene-card > *:nth-child(5) { animation-delay: 0.58s; }
+  .scene.is-revealed .scene-card > *:nth-child(6) { animation-delay: 0.70s; }
+  .scene.is-revealed .scene-card > *:nth-child(7) { animation-delay: 0.82s; }
+  .scene.is-revealed .scene-card > *:nth-child(8) { animation-delay: 0.94s; }
+  .scene.is-revealed .scene-card > *:nth-child(9) { animation-delay: 1.06s; }
+  .scene.is-revealed .scene-card > *:nth-child(10) { animation-delay: 1.18s; }
+  .scene.is-revealed .scene-card > *:nth-child(11) { animation-delay: 1.30s; }
+  .scene.is-revealed .scene-card > *:nth-child(12) { animation-delay: 1.42s; }
+
+  .explore-arrow.anim {
+    display: inline-block;
+    animation: arrowBounce 1.8s ease-in-out infinite;
+  }
+
+  /* Swinging brass bells on Scene 1 */
+  .s1-bell--l1.anim { animation: bellSwing 3.1s ease-in-out infinite alternate; }
+  .s1-bell--l2.anim { animation: bellSwing 2.7s ease-in-out 0.4s infinite alternate; }
+  .s1-bell--r2.anim { animation: bellSwing 2.9s ease-in-out 0.2s infinite alternate; }
+  .s1-bell--r1.anim { animation: bellSwing 3.2s ease-in-out 0.6s infinite alternate; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-card,
+  .scene-card > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+@keyframes letterPlace {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dividerPlace {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes bellSwing {
+  0% {
+    transform: rotate(-8deg);
+  }
+  100% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes arrowBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+
+/* Pause CSS animations when tab is hidden or scene is off-screen */
+body.is-paused .anim,
+.scene:not(.is-in-view) .anim {
+  animation-play-state: paused;
+}
