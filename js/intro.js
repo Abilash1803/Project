@@ -18,10 +18,10 @@
   let timers = [];
   let done = true;
 
-  /** Preload intro gate, peacock art & Scene 1 cover image */
+  /** Preload envelope gate, peacock art & Scene 1 cover image */
   function preloadImages() {
     [
-      "assets/images/intro-gate.webp",
+      "assets/images/envelope-gate.webp",
       "assets/images/intro-peacock-art.webp",
       "assets/images/scene-1-cover.webp",
     ].forEach((src) => {

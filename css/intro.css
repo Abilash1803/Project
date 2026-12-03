@@ -108,8 +108,12 @@ body.is-intro-locked {
 #intro:not(.is-opened) .en,
 #intro:not(.is-opened) .pt,
 #intro:not(.is-opened) .sp,
-#intro:not(.is-opened) .door,
-#intro:not(.is-opened) .seam {
+#intro:not(.is-opened) .env-gate,
+#intro:not(.is-opened) .env-seam-glow,
+#intro:not(.is-opened) .env-rays,
+#intro:not(.is-opened) .env-light,
+#intro:not(.is-opened) .env-spark,
+#intro:not(.is-opened) .env-flap-top {
   animation-play-state: paused !important;
 }
 
@@ -617,99 +621,312 @@ html[data-lang="en"] #intro .en {
 }
 
 /* Doors, Artwork, Seam & Center SP Medallion */
-#intro .door {
+/* ==========================================================================
+   FLORAL ENVELOPE & WAX SEAL GATE
+   ========================================================================== */
+#intro .env-gate {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50.2%;
+  inset: 0;
   z-index: 30;
   overflow: hidden;
-  background-color: #0D1714;
-  background-image: url("../assets/images/intro-gate.webp");
-  background-size: 200% 100%;
+  perspective: 1400px;
+  animation: envGateOut 0.65s ease-in 1.35s forwards;
+}
+
+#intro.is-opened .env-gate {
+  pointer-events: none;
+}
+
+#intro .env-body {
+  position: absolute;
+  inset: 0;
+  background-color: #f4e8d4;
+  background-image: url("../assets/images/envelope-gate.webp");
+  background-size: 100% 100%;
   background-repeat: no-repeat;
-  will-change: transform;
 }
 
-#intro .door.l {
-  left: 0;
-  background-position: left center;
-  border-right: 1px solid rgba(255, 240, 179, 0.55);
-  animation: introOl 2.8s cubic-bezier(0.65, 0, 0.25, 1) 0.25s forwards;
+#intro .env-seam-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 75% 42% at 50% 48%,
+    rgba(255, 248, 205, 0.92) 0%,
+    rgba(246, 198, 92, 0.55) 42%,
+    transparent 74%
+  );
+  clip-path: polygon(0 2%, 50% 50.6%, 100% 2%, 100% 8%, 50% 54%, 0 8%);
+  opacity: 0;
+  transform: scale(0.7);
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  animation: envSeamGlow 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-#intro .door.r {
-  right: 0;
-  background-position: right center;
-  border-left: 1px solid rgba(255, 240, 179, 0.55);
-  animation: introOr 2.8s cubic-bezier(0.65, 0, 0.25, 1) 0.25s forwards;
+#intro .env-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 560px;
+  height: 560px;
+  margin-left: -280px;
+  margin-top: -280px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 242, 178, 0.38) 0deg 8deg,
+    transparent 8deg 24deg
+  );
+  -webkit-mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.7) 38%, transparent 72%);
+  mask: radial-gradient(circle, #000 0%, rgba(0, 0, 0, 0.7) 38%, transparent 72%);
+  opacity: 0;
+  transform: scale(0.25) rotate(0deg);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: envRaysFlow 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
 }
 
-/* Center SP Gold Medallion Button */
+#intro .env-light {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 300px;
+  margin-left: -150px;
+  margin-top: -150px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 254, 240, 1) 0%,
+    rgba(255, 232, 152, 0.92) 32%,
+    rgba(244, 184, 72, 0.48) 62%,
+    transparent 82%
+  );
+  opacity: 0;
+  transform: scale(0.15);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: envLightBloom 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
+}
+
+#intro .env-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf5 0%, #f5c351 65%, transparent 100%);
+  box-shadow: 0 0 10px 2px rgba(255, 232, 148, 0.85);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+#intro .env-spark--1 { animation: envSpark1 1.25s ease-out 0.16s forwards; }
+#intro .env-spark--2 { animation: envSpark2 1.3s ease-out 0.22s forwards; }
+#intro .env-spark--3 { animation: envSpark3 1.2s ease-out 0.28s forwards; }
+#intro .env-spark--4 { animation: envSpark4 1.35s ease-out 0.18s forwards; }
+
+#intro .env-flap-top {
+  position: absolute;
+  inset: 0;
+  background-image: url("../assets/images/envelope-gate.webp");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  clip-path: polygon(0 0, 100% 0, 100% 4%, 50% 50.6%, 0 4%);
+  transform-origin: top center;
+  filter: drop-shadow(0 8px 16px rgba(92, 66, 36, 0.22));
+  will-change: transform, opacity;
+  animation: envFlapOpen 1.25s cubic-bezier(0.55, 0.05, 0.25, 1) 0.22s forwards;
+}
+
+#intro .env-hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(28px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  font-family: var(--font-english);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  color: #5b432a;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+#intro.is-opened .env-hint {
+  opacity: 0;
+}
+
+/* Center Embossed Floral Wax Seal Button */
 #intro .gate-sp-btn {
   position: absolute;
   left: 50%;
-  top: 48%;
+  top: 50%;
   transform: translate(-50%, -50%);
   z-index: 40;
-  min-width: 84px;
-  min-height: 84px;
+  min-width: 98px;
+  min-height: 98px;
   padding: 0;
   border: 0;
   background: transparent;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
   cursor: pointer;
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.2s, opacity 0.55s ease 0.6s;
 }
 
 #intro .gate-sp-glow {
   position: absolute;
-  inset: -16px;
+  inset: -14px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 232, 150, 0.85) 0%, rgba(244, 163, 0, 0.35) 55%, transparent 75%);
-  animation: spPulse 1.8s ease-in-out infinite;
+  background: radial-gradient(circle, rgba(255, 232, 150, 0.9) 0%, rgba(244, 163, 0, 0.34) 55%, transparent 75%);
+  animation: spPulse 2s ease-in-out infinite;
   pointer-events: none;
 }
 
-#intro .gate-sp-heart-wrap {
+#intro .gate-sp-seal {
   position: relative;
-  width: 76px;
-  height: 70px;
+  width: 102px;
+  height: 102px;
   display: flex;
   align-items: center;
   justify-content: center;
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(244, 163, 0, 0.4));
-  animation: spHeartbeat 1.8s ease-in-out infinite;
+  filter: drop-shadow(0 8px 18px rgba(72, 48, 22, 0.28)) drop-shadow(0 0 10px rgba(244, 184, 72, 0.35));
+  animation: spHeartbeat 2.1s ease-in-out infinite;
 }
 
-#intro .gate-sp-heart {
+#intro .gate-sp-seal-svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-#intro .gate-sp-initials {
+#intro .gate-sp-monogram {
   position: absolute;
-  top: 45%;
+  top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   font-family: "Playfair Display", "Cormorant Garamond", Georgia, serif;
   font-style: italic;
-  font-size: 1.55rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  color: #4A1512;
-  text-shadow: 0 1px 0 rgba(255, 247, 214, 0.75);
+  font-size: 1.48rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: #7c5218;
+  text-shadow:
+    0 1px 0 rgba(255, 252, 238, 0.88),
+    0 -1px 0 rgba(105, 68, 18, 0.22);
+  white-space: nowrap;
+}
+
+#intro .gate-sp-amp {
+  font-size: 0.96rem;
+  margin: 0 2px;
+  color: #a47629;
+  font-style: italic;
 }
 
 #intro.is-opened .gate-sp-btn {
   opacity: 0;
-  transform: translate(-50%, -50%) scale(1.25);
+  transform: translate(-50%, -190%) scale(0.9);
   pointer-events: none;
+}
+
+@keyframes envSeamGlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes envRaysFlow {
+  0% {
+    opacity: 0;
+    transform: scale(0.25) rotate(0deg);
+  }
+  35% {
+    opacity: 0.88;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.4) rotate(28deg);
+  }
+}
+
+@keyframes envSpark1 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-84px, -135px) scale(1.2); }
+}
+
+@keyframes envSpark2 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(92px, -120px) scale(1.1); }
+}
+
+@keyframes envSpark3 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-44px, -170px) scale(0.9); }
+}
+
+@keyframes envSpark4 {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(52px, -165px) scale(1); }
+}
+
+@keyframes envLightBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.18);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+  100% {
+    opacity: 0.95;
+    transform: scale(3.5);
+  }
+}
+
+@keyframes envFlapOpen {
+  0% {
+    opacity: 1;
+    transform: rotateX(0deg);
+  }
+  72% {
+    opacity: 1;
+    transform: rotateX(148deg);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateX(170deg);
+  }
+}
+
+@keyframes envGateOut {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 @keyframes spHeartbeat {
@@ -718,13 +935,13 @@ html[data-lang="en"] #intro .en {
     transform: scale(1);
   }
   14% {
-    transform: scale(1.09);
+    transform: scale(1.06);
   }
   28% {
     transform: scale(1);
   }
   42% {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
   58% {
     transform: scale(1);
@@ -744,18 +961,6 @@ html[data-lang="en"] #intro .en {
   45% {
     opacity: 0.85;
     transform: scale(1.08);
-  }
-}
-
-@keyframes introOl {
-  to {
-    transform: translateX(-103%);
-  }
-}
-
-@keyframes introOr {
-  to {
-    transform: translateX(103%);
   }
 }
 

@@ -605,3 +605,276 @@ html[data-lang="en"] [data-lang-only="ta"] {
     padding: 12px 14px;
   }
 }
+
+/* ==========================================================================
+   Image-Sliced Motion Layers for Scenes 2–5 (uses existing artwork in place)
+   ========================================================================== */
+.scene-bg-part {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.s3-sun-glow,
+.s3-vel-glow,
+.s3-surf-shimmer,
+.s3-bird,
+.s4-lamp-glow {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Scene 2: Clip existing bells & temple umbrellas from scene-2-nalangu.webp */
+.s2-part--bell-l1 {
+  clip-path: polygon(4% 12%, 17% 12%, 17% 26%, 4% 26%);
+  transform-origin: 10.5% 12%;
+}
+.s2-part--bell-l2 {
+  clip-path: polygon(17% 7%, 30% 7%, 30% 21%, 17% 21%);
+  transform-origin: 23.5% 7%;
+}
+.s2-part--bell-r2 {
+  clip-path: polygon(70% 7%, 83% 7%, 83% 21%, 70% 21%);
+  transform-origin: 76.5% 7%;
+}
+.s2-part--bell-r1 {
+  clip-path: polygon(83% 12%, 96% 12%, 96% 26%, 83% 26%);
+  transform-origin: 89.5% 12%;
+}
+.s2-part--umb-l {
+  clip-path: ellipse(14% 10% at 8% 36%);
+  transform-origin: 0% 42%;
+}
+.s2-part--umb-r {
+  clip-path: ellipse(14% 10% at 92% 36%);
+  transform-origin: 100% 42%;
+}
+.s2-part--gar-l {
+  clip-path: polygon(2% 41%, 10% 41%, 10% 67%, 2% 67%);
+  transform-origin: 6% 41%;
+}
+.s2-part--gar-r {
+  clip-path: polygon(90% 41%, 98% 41%, 98% 67%, 90% 67%);
+  transform-origin: 94% 41%;
+}
+
+/* Scene 3: Floating sky typography (no card box) & open-sea wave slices */
+#scene-3 .scene-card--sky {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 6px 12px;
+  text-shadow:
+    0 1px 10px rgba(255, 248, 228, 0.95),
+    0 0 18px rgba(255, 242, 206, 0.85);
+}
+
+.s3-part--palm-tl {
+  clip-path: polygon(0 0, 34% 0, 26% 36%, 0 32%);
+  transform-origin: 0% 24%;
+}
+.s3-part--palm-tr {
+  clip-path: polygon(68% 0, 100% 0, 100% 34%, 76% 30%);
+  transform-origin: 100% 26%;
+}
+.s3-part--wave-1 {
+  clip-path: polygon(0 54%, 25% 54%, 25% 60%, 0 60%);
+}
+.s3-part--wave-2 {
+  clip-path: polygon(0 60%, 18% 60%, 15% 79%, 0 79%);
+}
+
+.s3-sun-glow {
+  left: 42%;
+  top: 40%;
+  width: 240px;
+  height: 240px;
+  margin-left: -120px;
+  margin-top: -120px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(255, 240, 178, 0.52) 0%, rgba(255, 198, 92, 0.18) 48%, transparent 74%);
+}
+
+.s3-vel-glow {
+  left: 73%;
+  top: 38%;
+  width: 64px;
+  height: 92px;
+  margin-left: -32px;
+  margin-top: -46px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle, rgba(165, 232, 255, 0.65) 0%, rgba(92, 196, 255, 0.25) 48%, transparent 75%);
+}
+
+.s3-surf-shimmer {
+  height: 18px;
+  border-radius: 999px;
+  mix-blend-mode: screen;
+  background: linear-gradient(90deg, transparent, rgba(255, 252, 235, 0.55), transparent);
+}
+.s3-surf-shimmer--1 { left: 0%; top: 57%; width: 23%; }
+.s3-surf-shimmer--2 { left: 0%; top: 68%; width: 19%; transform: rotate(-16deg); }
+
+.s3-bird {
+  width: 26px;
+  opacity: 0.72;
+}
+.s3-bird--1 { left: 22%; top: 18%; width: 26px; }
+.s3-bird--2 { left: 36%; top: 14%; width: 20px; }
+.s3-bird--3 { left: 52%; top: 22%; width: 18px; }
+
+/* Scene 4: Floating curtain typography (no card box), swinging floral arch, swaying curtains & glowing candelabras */
+#scene-4.scene--reception {
+  justify-content: flex-start;
+  padding-top: clamp(92px, 14vh, 128px);
+}
+
+#scene-4 .scene-card--curtain {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 2px 12px;
+  text-shadow: 0 2px 12px rgba(24, 6, 40, 0.88);
+}
+
+#scene-4 .scene-card--curtain .section-label {
+  color: #f7dc88;
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+}
+
+#scene-4 .scene-card--curtain .reception-time {
+  color: #fffdf8;
+  font-size: clamp(0.88rem, 3.5vw, 1rem);
+  margin: 0;
+}
+
+#scene-4 .scene-card--curtain .venue-name {
+  color: #ffe8a3;
+  font-size: clamp(1.18rem, 4.8vw, 1.38rem);
+  margin: 0 0 2px;
+}
+
+#scene-4 .scene-card--curtain .venue-address {
+  color: #fffdf8;
+  font-size: clamp(0.78rem, 3.1vw, 0.9rem);
+  line-height: 1.35;
+  margin: 0;
+}
+
+#scene-4 .scene-card--curtain .card-divider {
+  margin: 5px auto;
+  background: linear-gradient(90deg, transparent, #f2d27a, transparent);
+}
+
+#scene-4 .map-btn--stage {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 3;
+  margin-top: 0;
+  min-height: 44px;
+  padding: 6px 16px 6px 8px;
+  gap: 8px;
+  border-radius: 999px;
+  background: rgba(46, 14, 72, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(242, 210, 122, 0.85);
+  color: #fffdf8;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 24px rgba(18, 4, 30, 0.42);
+  white-space: nowrap;
+}
+
+#scene-4 .map-btn__pin {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f8e19b, #d4a64a);
+  color: #361052;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#scene-4 .map-btn__arrow {
+  font-size: 0.9rem;
+  color: #f7dc88;
+}
+
+.s4-part--arch-1 {
+  clip-path: polygon(0 2%, 25% 2%, 25% 22%, 0 22%);
+  transform-origin: 12% 2%;
+}
+.s4-part--arch-2 {
+  clip-path: polygon(25% 2%, 50% 2%, 50% 22%, 25% 22%);
+  transform-origin: 37% 2%;
+}
+.s4-part--arch-3 {
+  clip-path: polygon(50% 2%, 75% 2%, 75% 22%, 50% 22%);
+  transform-origin: 62% 2%;
+}
+.s4-part--arch-4 {
+  clip-path: polygon(75% 2%, 100% 2%, 100% 22%, 75% 22%);
+  transform-origin: 87% 2%;
+}
+.s4-part--curtain-l {
+  clip-path: polygon(0 20%, 26% 20%, 18% 48%, 0 48%);
+  transform-origin: 0% 20%;
+}
+.s4-part--curtain-r {
+  clip-path: polygon(74% 20%, 100% 20%, 100% 48%, 82% 48%);
+  transform-origin: 100% 20%;
+}
+
+.s4-lamp-glow {
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 184, 0.78) 0%,
+    rgba(255, 190, 64, 0.36) 44%,
+    transparent 74%
+  );
+}
+.s4-lamp-glow--l { left: 2%; top: 50%; }
+.s4-lamp-glow--r { right: 2%; top: 50%; }
+.s4-lamp-glow--fl { left: 12%; bottom: 22%; width: 84px; height: 84px; }
+.s4-lamp-glow--fr { right: 12%; bottom: 22%; width: 84px; height: 84px; }
+
+/* Scene 5: Clip existing banana/palm leaves & hanging marigold garlands */
+.s5-part--leaf-tl {
+  clip-path: polygon(0 0, 42% 0, 38% 30%, 0 36%);
+  transform-origin: 0% 10%;
+}
+.s5-part--leaf-tr {
+  clip-path: polygon(45% 0, 100% 0, 100% 36%, 55% 28%);
+  transform-origin: 100% 10%;
+}
+.s5-part--gar-l {
+  clip-path: polygon(8% 12%, 22% 12%, 20% 70%, 8% 70%);
+  transform-origin: 15% 12%;
+}
+.s5-part--gar-r {
+  clip-path: polygon(78% 12%, 92% 12%, 92% 70%, 80% 70%);
+  transform-origin: 85% 12%;
+}

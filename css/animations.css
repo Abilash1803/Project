@@ -52,6 +52,51 @@
   .s1-bell--l2.anim { animation: bellSwing 2.7s ease-in-out 0.4s infinite alternate; }
   .s1-bell--r2.anim { animation: bellSwing 2.9s ease-in-out 0.2s infinite alternate; }
   .s1-bell--r1.anim { animation: bellSwing 3.2s ease-in-out 0.6s infinite alternate; }
+
+  /* Scene 2: image-sliced swinging bells & gentle tilting umbrellas */
+  .s2-part--bell-l1.anim { animation: bellSwingSubtle 3s ease-in-out infinite alternate; }
+  .s2-part--bell-l2.anim { animation: bellSwingSubtle 2.7s ease-in-out 0.35s infinite alternate; }
+  .s2-part--bell-r2.anim { animation: bellSwingSubtle 2.9s ease-in-out 0.2s infinite alternate; }
+  .s2-part--bell-r1.anim { animation: bellSwingSubtle 3.2s ease-in-out 0.55s infinite alternate; }
+  .s2-part--umb-l.anim { animation: umbrellaSway 4.2s ease-in-out infinite alternate; }
+  .s2-part--umb-r.anim { animation: umbrellaSway 4.4s ease-in-out 0.7s infinite alternate; }
+  .s2-part--gar-l.anim { animation: garlandSway 3.4s ease-in-out infinite alternate; }
+  .s2-part--gar-r.anim { animation: garlandSway 3.6s ease-in-out 0.45s infinite alternate; }
+
+  /* Scene 3: sunrise pulse, Vel shimmer, waving palms, live rolling sea & flying birds */
+  .s3-sun-glow.anim { animation: sunPulse 4.5s ease-in-out infinite alternate; }
+  .s3-vel-glow.anim { animation: sunPulse 2.8s ease-in-out infinite alternate; }
+  .s3-part--palm-tl.anim { animation: leafWave 3.9s ease-in-out infinite alternate; }
+  .s3-part--palm-tr.anim { animation: leafWave 4.2s ease-in-out 0.5s infinite alternate; }
+  .s3-part--wave-1.anim { animation: seaWaveLive 4.2s ease-in-out infinite alternate; }
+  .s3-part--wave-2.anim { animation: seaWaveLive 3.5s ease-in-out 0.6s infinite alternate; }
+  .s3-surf-shimmer--1.anim { animation: surfEbbFlow 4.2s ease-in-out infinite alternate; }
+  .s3-surf-shimmer--2.anim { animation: surfEbbFlow 3.5s ease-in-out 0.6s infinite alternate; }
+  .s3-bird--1.anim { animation: birdGlide 11s ease-in-out infinite alternate; }
+  .s3-bird--2.anim { animation: birdGlide 13s ease-in-out 1.8s infinite alternate; }
+  .s3-bird--3.anim { animation: birdGlide 12s ease-in-out 3.4s infinite alternate; }
+  .s3-bird-wing.anim {
+    transform-origin: 50% 55%;
+    animation: birdFlap 0.9s ease-in-out infinite alternate;
+  }
+
+  /* Scene 4: swinging floral arch, swaying curtains & glowing candelabras */
+  .s4-part--arch-1.anim { animation: garlandSway 3.3s ease-in-out infinite alternate; }
+  .s4-part--arch-2.anim { animation: garlandSway 3.0s ease-in-out 0.3s infinite alternate; }
+  .s4-part--arch-3.anim { animation: garlandSway 3.2s ease-in-out 0.55s infinite alternate; }
+  .s4-part--arch-4.anim { animation: garlandSway 3.5s ease-in-out 0.2s infinite alternate; }
+  .s4-part--curtain-l.anim { animation: curtainSway 4.8s ease-in-out infinite alternate; }
+  .s4-part--curtain-r.anim { animation: curtainSway 5.1s ease-in-out 0.6s infinite alternate; }
+  .s4-lamp-glow--l.anim { animation: lampGlow 1.9s ease-in-out infinite alternate; }
+  .s4-lamp-glow--r.anim { animation: lampGlow 2.1s ease-in-out 0.35s infinite alternate; }
+  .s4-lamp-glow--fl.anim { animation: lampGlow 2.3s ease-in-out 0.15s infinite alternate; }
+  .s4-lamp-glow--fr.anim { animation: lampGlow 2.0s ease-in-out 0.5s infinite alternate; }
+
+  /* Scene 5: image-sliced waving leaves & swaying hanging garlands/bells */
+  .s5-part--leaf-tl.anim { animation: leafWave 4s ease-in-out infinite alternate; }
+  .s5-part--leaf-tr.anim { animation: leafWave 4.3s ease-in-out 0.6s infinite alternate; }
+  .s5-part--gar-l.anim { animation: garlandSway 3.7s ease-in-out infinite alternate; }
+  .s5-part--gar-r.anim { animation: garlandSway 4s ease-in-out 0.5s infinite alternate; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -92,6 +137,143 @@
   }
   100% {
     transform: rotate(8deg);
+  }
+}
+
+@keyframes bellSwingSubtle {
+  0% {
+    transform: rotate(-3.5deg);
+  }
+  100% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes garlandSway {
+  0% {
+    transform: rotate(-1.8deg);
+  }
+  100% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes curtainSway {
+  0% {
+    transform: rotate(-1.2deg) scaleX(0.99);
+  }
+  100% {
+    transform: rotate(1.2deg) scaleX(1.01);
+  }
+}
+
+@keyframes umbrellaSway {
+  0% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+}
+
+@keyframes leafWave {
+  0% {
+    transform: rotate(-1.6deg) scale(1);
+  }
+  100% {
+    transform: rotate(1.8deg) scale(1.015);
+  }
+}
+
+@keyframes seaWaveLive {
+  0% {
+    transform: translate(-4px, 1px) scaleY(0.99);
+  }
+  50% {
+    transform: translate(2px, -1px) scaleY(1.02);
+  }
+  100% {
+    transform: translate(4px, 1px) scaleY(1);
+  }
+}
+
+@keyframes surfEbbFlow {
+  0% {
+    opacity: 0.18;
+    transform: translateX(-14px) scaleX(0.95);
+  }
+  100% {
+    opacity: 0.65;
+    transform: translateX(14px) scaleX(1.06);
+  }
+}
+
+@keyframes birdGlide {
+  0% {
+    transform: translate(0, 0) scale(0.95);
+  }
+  50% {
+    transform: translate(42px, -12px) scale(1.02);
+  }
+  100% {
+    transform: translate(86px, -4px) scale(0.92);
+  }
+}
+
+@keyframes birdFlap {
+  0% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.55);
+  }
+}
+
+@keyframes sunPulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes waveShimmer {
+  0% {
+    opacity: 0.25;
+    transform: translateX(-10px);
+  }
+  100% {
+    opacity: 0.72;
+    transform: translateX(10px);
+  }
+}
+
+@keyframes fairyTwinkle {
+  0% {
+    opacity: 0.3;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes lampGlow {
+  0% {
+    opacity: 0.62;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.78;
+    transform: scale(1.01);
   }
 }
 
