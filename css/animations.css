@@ -68,8 +68,6 @@
   .s3-vel-glow.anim { animation: sunPulse 2.8s ease-in-out infinite alternate; }
   .s3-part--palm-tl.anim { animation: leafWave 3.9s ease-in-out infinite alternate; }
   .s3-part--palm-tr.anim { animation: leafWave 4.2s ease-in-out 0.5s infinite alternate; }
-  .s3-part--wave-1.anim { animation: seaWaveLive 4.2s ease-in-out infinite alternate; }
-  .s3-part--wave-2.anim { animation: seaWaveLive 3.5s ease-in-out 0.6s infinite alternate; }
   .s3-surf-shimmer--1.anim { animation: surfEbbFlow 4.2s ease-in-out infinite alternate; }
   .s3-surf-shimmer--2.anim { animation: surfEbbFlow 3.5s ease-in-out 0.6s infinite alternate; }
   .s3-bird--1.anim { animation: birdGlide 11s ease-in-out infinite alternate; }

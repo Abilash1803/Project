@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Mukta+Malar:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Tiro+Tamil:ital@0;1&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Mukta+Malar:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@500;600;700&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Tiro+Tamil:ital@0;1&display=swap"
     rel="stylesheet">
 
   <link rel="stylesheet" href="css/style.css">
@@ -35,6 +35,7 @@
   <script defer src="js/petals.js"></script>
   <script defer src="js/main.js"></script>
   <script defer src="js/intro.js"></script>
+  <script defer src="js/scene6.js"></script>
 </head>
 
 <body>
@@ -296,8 +297,6 @@
       <div class="s3-vel-glow anim" aria-hidden="true"></div>
       <img class="scene-bg-part s3-part--palm-tl anim" src="assets/images/scene-3-thiruchendur.webp" width="768" height="1376" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <img class="scene-bg-part s3-part--palm-tr anim" src="assets/images/scene-3-thiruchendur.webp" width="768" height="1376" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      <img class="scene-bg-part s3-part--wave-1 anim" src="assets/images/scene-3-thiruchendur.webp" width="768" height="1376" alt="" aria-hidden="true" loading="lazy" decoding="async">
-      <img class="scene-bg-part s3-part--wave-2 anim" src="assets/images/scene-3-thiruchendur.webp" width="768" height="1376" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="s3-surf-shimmer s3-surf-shimmer--1 anim" aria-hidden="true"></div>
       <div class="s3-surf-shimmer s3-surf-shimmer--2 anim" aria-hidden="true"></div>
       <svg class="s3-bird s3-bird--1 anim" viewBox="0 0 36 16" aria-hidden="true" fill="none">
@@ -478,6 +477,30 @@
 
         <p class="family-by-ta text-ta" id="s5-family-ta" data-lang-only="ta">அன்புடன் அழைக்கின்றோம்</p>
         <p class="family-by-en text-en" id="s5-family-en" data-lang-only="en" lang="en">With warm regards</p>
+      </div>
+    </section>
+
+    <!-- SCENE 6: WELCOME FINALE (Zoom Mirror Scene) -->
+    <section id="scene-6" class="scene scene--welcome" aria-label="Welcome Finale">
+      <div class="s6-stage" id="s6-stage">
+        <div class="s6-drift anim">
+          <div class="s6-cam" id="s6-cam">
+            <div class="s6-L s6-bg"></div>
+            <div id="s6-fx"></div>
+            <div class="s6-L s6-sun anim"></div>
+            <div class="s6-L s6-sheen"><i></i></div>
+            <div class="s6-tx" style="top:42.5%;font-size:2.15cqw;letter-spacing:.2em;font-weight:600;animation-delay:1.8s" lang="en">WELCOME TO</div>
+            <div class="s6-tx" style="top:45.5%;font-size:2.15cqw;letter-spacing:.2em;font-weight:600;animation-delay:2.2s" lang="en">THE WEDDING OF</div>
+            <div class="s6-tx s6-nm" style="top:48.5%" lang="en">Surya &amp; Priya</div>
+            <div class="s6-tx" style="top:54.2%;font:600 1.65cqw 'Noto Serif Tamil',serif;color:#7a2a2a;animation-delay:4.2s" data-lang-only="ta" lang="ta">சூர்யா &amp; பிரியா</div>
+            <div class="s6-tx" style="top:56.4%;left:38.8%;font-size:1.55cqw;letter-spacing:.14em;font-weight:600;animation-delay:4.6s" lang="en">13.12.2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="s6-vg" aria-hidden="true"></div>
+      <div class="s6-thx">
+        <b data-lang-only="ta" lang="ta">வருக! வருக! · நன்றி</b>
+        <span data-lang-only="en" lang="en">Thank you for your presence &amp; blessings</span>
       </div>
     </section>
   </main>
