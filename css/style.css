@@ -430,7 +430,62 @@ html[data-lang="en"] [data-lang-only="ta"] {
   transform: scale(0.96);
 }
 
-/* Scene 5: Countdown & Closing */
+/* Scene 5: Countdown & Closing (cardless floating typography inside the garland arch) */
+#scene-5.scene--closing {
+  justify-content: center;
+  padding-top: clamp(56px, 9vh, 88px);
+  padding-bottom: clamp(132px, 21vh, 178px);
+}
+
+#scene-5 .scene-card--closing {
+  width: min(64%, 290px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 250, 238, 0.94) 0%,
+    rgba(255, 250, 238, 0.78) 68%,
+    transparent 100%
+  );
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 10px 8px;
+  text-shadow:
+    0 1px 10px rgba(255, 250, 238, 0.98),
+    0 0 18px rgba(255, 250, 238, 0.95);
+}
+
+#scene-5 .closing-crest {
+  margin: 0 0 6px;
+  font-family: var(--font-names);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--temple-red);
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+#scene-5 .countdown-grid {
+  gap: 5px;
+}
+
+#scene-5 .cd-cell {
+  background: rgba(255, 252, 244, 0.88);
+  border: 1px solid rgba(201, 161, 74, 0.55);
+  border-radius: 10px;
+  padding: 6px 2px;
+}
+
+#scene-5 .cd-value {
+  font-size: clamp(1.2rem, 4.6vw, 1.45rem);
+}
+
+#scene-5 .closing-ta,
+#scene-5 .closing-en {
+  font-size: clamp(0.84rem, 3.2vw, 0.95rem);
+  line-height: 1.5;
+}
+
 .cd-label-en {
   margin: 0 0 10px;
   font-size: 0.82rem;
@@ -733,90 +788,163 @@ html[data-lang="en"] [data-lang-only="ta"] {
 .s3-bird--2 { left: 36%; top: 14%; width: 20px; }
 .s3-bird--3 { left: 52%; top: 22%; width: 18px; }
 
-/* Scene 4: Floating curtain typography (no card box), swinging floral arch, swaying curtains & glowing candelabras */
+/* Scene 4: Left-aligned date/time, Jay Mahal + blinking pin, dotted route & scooty */
 #scene-4.scene--reception {
   justify-content: flex-start;
-  padding-top: clamp(92px, 14vh, 128px);
+  padding: 0;
 }
 
-#scene-4 .scene-card--curtain {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  padding: 2px 12px;
-  text-shadow: 0 2px 12px rgba(24, 6, 40, 0.88);
+.s4-route-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Minimal Hanging Date & Time Tag on left curtain (clear of bride & candelabra) */
+.s4-hang-wrap {
+  position: absolute;
+  left: 2.5%;
+  top: 50%;
+  width: clamp(92px, 24vw, 108px);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.s4-hang-string {
+  width: 1.5px;
+  height: 18px;
+  background: linear-gradient(180deg, rgba(242, 210, 122, 0.2), #f2d27a);
+  position: relative;
+}
+
+.s4-hang-string::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f2d27a;
+}
+
+.s4-hang-board {
+  position: relative;
+  width: 100%;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: rgba(255, 250, 238, 0.94);
+  border: 1.2px solid #d4a64a;
+  box-shadow: 0 8px 18px rgba(18, 4, 30, 0.36);
+  text-align: center;
+  transform-origin: top center;
+}
+
+#scene-4 .s4-hang-board .section-label {
+  color: #8b1e3f;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 2px;
+}
+
+#scene-4 .s4-hang-board .reception-time {
+  color: #361052;
+  font-size: clamp(0.6rem, 2.25vw, 0.7rem);
+  font-weight: 700;
+  line-height: 1.28;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.s4-info-right {
+  position: absolute;
+  left: 50%;
+  top: 14.5%;
+  translate: -50% 0;
+  z-index: 3;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(38, 12, 62, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(242, 210, 122, 0.55);
+  box-shadow: 0 6px 18px rgba(18, 4, 30, 0.42);
+  text-shadow: 0 1px 6px rgba(24, 6, 40, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
 }
 
 #scene-4 .scene-card--curtain .section-label {
   color: #f7dc88;
-  font-size: 0.78rem;
-  margin-bottom: 2px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  margin: 0 0 2px;
 }
 
 #scene-4 .scene-card--curtain .reception-time {
   color: #fffdf8;
-  font-size: clamp(0.88rem, 3.5vw, 1rem);
+  font-size: clamp(0.76rem, 3vw, 0.9rem);
+  line-height: 1.32;
+  white-space: pre-line;
   margin: 0;
 }
 
 #scene-4 .scene-card--curtain .venue-name {
   color: #ffe8a3;
-  font-size: clamp(1.18rem, 4.8vw, 1.38rem);
-  margin: 0 0 2px;
-}
-
-#scene-4 .scene-card--curtain .venue-address {
-  color: #fffdf8;
-  font-size: clamp(0.78rem, 3.1vw, 0.9rem);
-  line-height: 1.35;
+  font-size: clamp(1.06rem, 4.2vw, 1.28rem);
+  line-height: 1.15;
   margin: 0;
-}
-
-#scene-4 .scene-card--curtain .card-divider {
-  margin: 5px auto;
-  background: linear-gradient(90deg, transparent, #f2d27a, transparent);
-}
-
-#scene-4 .map-btn--stage {
-  position: absolute;
-  left: 50%;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  transform: translateX(-50%);
-  z-index: 3;
-  margin-top: 0;
-  min-height: 44px;
-  padding: 6px 16px 6px 8px;
-  gap: 8px;
-  border-radius: 999px;
-  background: rgba(46, 14, 72, 0.82);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(242, 210, 122, 0.85);
-  color: #fffdf8;
-  font-size: 0.86rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  box-shadow: 0 8px 24px rgba(18, 4, 30, 0.42);
   white-space: nowrap;
 }
 
-#scene-4 .map-btn__pin {
-  width: 28px;
-  height: 28px;
+#scene-4 .map-btn--pin {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  min-height: 40px;
+  padding: 0;
   border-radius: 50%;
-  background: linear-gradient(135deg, #f8e19b, #d4a64a);
-  color: #361052;
+  background: rgba(46, 14, 72, 0.88);
+  border: 1.5px solid #f2d27a;
+  color: #ffe8a3;
+  box-shadow: 0 6px 20px rgba(18, 4, 30, 0.48);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
 }
 
-#scene-4 .map-btn__arrow {
-  font-size: 0.9rem;
-  color: #f7dc88;
+#scene-4 .map-btn--pin:active {
+  transform: scale(0.94);
+}
+
+#scene-4 .map-pin-pulse {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 2px solid rgba(242, 210, 122, 0.85);
+  pointer-events: none;
+}
+
+#scene-4 .map-pin-core {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .s4-part--arch-1 {
@@ -836,11 +964,11 @@ html[data-lang="en"] [data-lang-only="ta"] {
   transform-origin: 87% 2%;
 }
 .s4-part--curtain-l {
-  clip-path: polygon(0 20%, 26% 20%, 18% 48%, 0 48%);
+  clip-path: polygon(0 20%, 10% 20%, 8% 48%, 0 48%);
   transform-origin: 0% 20%;
 }
 .s4-part--curtain-r {
-  clip-path: polygon(74% 20%, 100% 20%, 100% 48%, 82% 48%);
+  clip-path: polygon(92% 20%, 100% 20%, 100% 48%, 93% 48%);
   transform-origin: 100% 20%;
 }
 

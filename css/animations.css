@@ -91,6 +91,9 @@
   .s4-lamp-glow--r.anim { animation: lampGlow 2.1s ease-in-out 0.35s infinite alternate; }
   .s4-lamp-glow--fl.anim { animation: lampGlow 2.3s ease-in-out 0.15s infinite alternate; }
   .s4-lamp-glow--fr.anim { animation: lampGlow 2.0s ease-in-out 0.5s infinite alternate; }
+  .s4-hang-board.anim { animation: garlandSway 3.6s ease-in-out infinite alternate; }
+  .map-pin-pulse.anim { animation: mapPinRing 1.6s ease-out infinite; }
+  .map-pin-core.anim { animation: mapPinBlink 1.6s ease-in-out infinite; }
 
   /* Scene 5: image-sliced waving leaves & swaying hanging garlands/bells */
   .s5-part--leaf-tl.anim { animation: leafWave 4s ease-in-out infinite alternate; }
@@ -100,6 +103,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .s4-scooty {
+    display: none;
+  }
   .reveal-card,
   .scene-card > * {
     opacity: 1;
@@ -274,6 +280,29 @@
   100% {
     opacity: 0.78;
     transform: scale(1.01);
+  }
+}
+
+@keyframes mapPinRing {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@keyframes mapPinBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.55;
+    transform: scale(0.9);
   }
 }
 

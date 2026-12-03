@@ -353,41 +353,62 @@
       <div class="s4-lamp-glow s4-lamp-glow--r anim" aria-hidden="true"></div>
       <div class="s4-lamp-glow s4-lamp-glow--fl anim" aria-hidden="true"></div>
       <div class="s4-lamp-glow s4-lamp-glow--fr anim" aria-hidden="true"></div>
-      <div class="scene-card scene-card--top scene-card--curtain reveal-card anim">
-        <p class="section-label">
-          <span class="heading-ta" id="s4-rec-ta" data-lang-only="ta">வரவேற்பு</span>
-          <span class="text-en" id="s4-rec-en" data-lang-only="en" lang="en">RECEPTION</span>
-        </p>
-        <p class="reception-time text-ta" id="s4-rec-time-ta" data-lang-only="ta">13 டிசம்பர் 2026, 10:30 AM – 2:00 PM</p>
-        <p class="reception-time text-en" id="s4-rec-time" data-lang-only="en" lang="en">13 December 2026, 10:30 AM – 2:00 PM</p>
 
-        <div class="card-divider anim" aria-hidden="true"></div>
+      <!-- Dotted route & looping scooty from groom's pointing finger to Jay Mahal pin -->
+      <svg class="s4-route-svg" viewBox="0 0 768 1376" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path id="s4-scooty-path" d="M 664 366 Q 635 235 496 226" stroke="#F7DC88" stroke-width="3.5"
+          stroke-dasharray="6 7" stroke-linecap="round" fill="none" opacity="0.92" />
+        <g class="s4-scooty">
+          <!-- Cute Scooter / Scooty silhouette facing right along motion path -->
+          <circle cx="-8" cy="4" r="4" fill="#361052" stroke="#FFE8A3" stroke-width="1.8" />
+          <circle cx="9" cy="4" r="4" fill="#361052" stroke="#FFE8A3" stroke-width="1.8" />
+          <path d="M-11 2 Q-6 -4 1 -2 L4 -10 L9 -10 M6 -10 L8 -13" stroke="#FFE8A3" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path d="M-10 2 L4 2 L7 -4 L-6 -4 Z" fill="#F7DC88" />
+          <circle cx="9.5" cy="-7" r="1.8" fill="#FFFDF8" />
+          <animateMotion dur="3.2s" repeatCount="indefinite" rotate="auto">
+            <mpath href="#s4-scooty-path" />
+          </animateMotion>
+        </g>
+      </svg>
 
-        <p class="section-label">
-          <span class="heading-ta" id="s4-venue-ta" data-lang-only="ta">திருமண மண்டபம்</span>
-          <span class="text-en" id="s4-venue-en" data-lang-only="en" lang="en">VENUE</span>
-        </p>
-        <h2 class="venue-name heading-ta" id="s4-venue-name-ta" data-lang-only="ta">ஜெய மஹால் (Jay Mahal)</h2>
-        <h2 class="venue-name text-en" id="s4-venue-name" data-lang-only="en" lang="en">Jay Mahal</h2>
-        <p class="venue-address text-ta" id="s4-venue-addr-ta" data-lang-only="ta">மெஞ்ஞானபுரம், தமிழ்நாடு – 628210 (திருச்செந்தூர்)</p>
-        <p class="venue-address text-en" id="s4-venue-addr" data-lang-only="en" lang="en">Megnanapuram, Tamil Nadu – 628210 (Thiruchendur)
-        </p>
+      <!-- Left: Minimal Hanging Reception Date & Time Sign (clear of bride & candelabra) -->
+      <div class="s4-hang-wrap reveal-card anim">
+        <div class="s4-hang-string anim" aria-hidden="true"></div>
+        <div class="s4-info-left s4-hang-board anim">
+          <p class="section-label">
+            <span class="heading-ta" id="s4-rec-ta" data-lang-only="ta">வரவேற்பு</span>
+            <span class="text-en" id="s4-rec-en" data-lang-only="en" lang="en">RECEPTION</span>
+          </p>
+          <p class="reception-time text-ta" id="s4-rec-time-ta" data-lang-only="ta">13 டிசம்பர் 2026<br>10:30 AM – 2:00 PM</p>
+          <p class="reception-time text-en" id="s4-rec-time" data-lang-only="en" lang="en">13 Dec 2026<br>10:30 AM – 2:00 PM</p>
+        </div>
       </div>
 
-      <a id="map-link" class="map-btn map-btn--stage"
-        href="https://www.google.com/maps/search/?api=1&query=Jay+Mahal+Megnanapuram+Thiruchendur" target="_blank"
-        rel="noopener noreferrer">
-        <span class="map-btn__pin" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-        </span>
-        <span class="text-ta" id="s4-map-ta" data-lang-only="ta">வழி காட்டு</span>
-        <span class="text-en" id="s4-map-en" data-lang-only="en" lang="en">View on Map</span>
-        <span class="map-btn__arrow" aria-hidden="true">↗</span>
-      </a>
+      <!-- Right: Venue (Jay Mahal) + Blinking Location Pin -->
+      <div class="s4-info-right scene-card--curtain reveal-card anim">
+        <div class="s4-venue-text">
+          <p class="section-label">
+            <span class="heading-ta" id="s4-venue-ta" data-lang-only="ta">திருமண மண்டபம்</span>
+            <span class="text-en" id="s4-venue-en" data-lang-only="en" lang="en">VENUE</span>
+          </p>
+          <h2 class="venue-name heading-ta" id="s4-venue-name-ta" data-lang-only="ta">ஜெய மஹால்</h2>
+          <h2 class="venue-name text-en" id="s4-venue-name" data-lang-only="en" lang="en">Jay Mahal</h2>
+        </div>
+
+        <a id="map-link" class="map-btn map-btn--pin"
+          href="https://www.google.com/maps/search/?api=1&query=Jay+Mahal+Megnanapuram+Thiruchendur" target="_blank"
+          rel="noopener noreferrer" aria-label="View Jay Mahal on Google Maps">
+          <span class="map-pin-pulse anim" aria-hidden="true"></span>
+          <span class="map-pin-core anim" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" fill="currentColor" />
+            </svg>
+          </span>
+        </a>
+      </div>
     </section>
 
     <!-- SCENE 5: CLOSING & LIVE COUNTDOWN -->
@@ -400,6 +421,7 @@
       <img class="scene-bg-part s5-part--gar-l anim" src="assets/images/scene-5-closing.webp" width="768" height="1376" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <img class="scene-bg-part s5-part--gar-r anim" src="assets/images/scene-5-closing.webp" width="768" height="1376" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <div class="scene-card scene-card--closing reveal-card anim">
+        <p class="closing-crest" lang="en" aria-hidden="true">S <span class="amp-gold">&amp;</span> P</p>
         <p class="section-label" data-lang-only="ta">
           <span class="heading-ta" id="s5-cd-ta">சுப முகூர்த்தத்திற்கு</span>
         </p>
