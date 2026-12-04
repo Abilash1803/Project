@@ -1165,8 +1165,8 @@ html[data-lang="en"] [data-lang-only="ta"] {
 }
 
 #scene-6 .s6-nm {
-  font: 5.3cqw "Pinyon Script", cursive;
-  color: #2f2626;
+  font: italic 700 4.5cqw / 1.15 var(--font-names);
+  color: var(--temple-red);
   clip-path: inset(-20% 100% -20% 0);
 }
 
@@ -1208,11 +1208,6 @@ html[data-lang="en"] [data-lang-only="ta"] {
 
 @keyframes s6Fi {
   to { opacity: 1; }
-}
-
-#scene-6 .s6-thx b {
-  display: block;
-  font: 700 clamp(20px, 5.6vw, 28px) "Noto Serif Tamil", serif;
 }
 
 #scene-6 .s6-thx span {
